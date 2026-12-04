@@ -6,7 +6,20 @@
 
 ---
 
-## Quick Start (One-Line Install & Fix)
+## Quick Start
+
+### Option 1: Let Your AI Agent Do Everything (Copy & Paste)
+
+Send this message directly to **Antigravity / Claude Code / Codex / Cursor**:
+
+```text
+Help me fix my ~60s SSE streaming unexpected EOF timeout using https://github.com/yzw15/sse-keepalive-fix:
+1. Run the installer (`curl -fsSL https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.sh | bash` on macOS/Linux, or `irm https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.ps1 | iex` on Windows).
+2. Tell me the 3 clicks to activate it in Clash Verge Rev (save Global Extend Script, switch to Rule mode with `WARP-中转前置` set to a US/Japan node and `AI-长连接保活` set to `WARP-SSE保活`, and set TUN Stack to `System`) and wait for me to confirm.
+3. After I confirm, run `sse-keepalive-fix check-region` and `sse-keepalive-fix verify --proxy 127.0.0.1:7897` to verify 135s silent survival.
+```
+
+### Option 2: Run Manually in Terminal
 
 Requires only **Python 3.9+** (pure standard library — zero third-party packages).
 

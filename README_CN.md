@@ -8,6 +8,19 @@
 
 ## 一、 一键安装并修复
 
+### 方式 1：直接发给你的 AI Agent（最省事，复制即用）
+
+把下面这段话直接发给 **Antigravity / Claude Code / Codex / Cursor**：
+
+```text
+请根据 https://github.com/yzw15/sse-keepalive-fix 帮我一键修复长任务 60 秒 SSE 断流超时 (unexpected EOF) 问题：
+1. 根据我的系统执行一键安装脚本（macOS/Linux 执行 `curl -fsSL https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.sh | bash`，Windows PowerShell 执行 `irm https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.ps1 | iex`）。
+2. 安装完成后提醒我在 Clash Verge Rev 界面完成 3 步激活（订阅 -> 全局扩展脚本 -> 保存；代理切规则模式并确认 `WARP-中转前置` 选美/日节点、`AI-长连接保活` 选 `WARP-SSE保活`；设置 -> TUN 堆栈改 `System` -> 保存），并等我回复确认。
+3. 我确认后，帮我运行 `sse-keepalive-fix check-region` 和 `sse-keepalive-fix verify --proxy 127.0.0.1:7897` 完成地区合规性与 135 秒静默断流验收。
+```
+
+### 方式 2：手动在终端运行
+
 只需 **Python 3.9+**（纯标准库实现，不安装任何第三方包）。
 
 ### macOS / Linux
