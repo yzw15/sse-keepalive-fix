@@ -2,25 +2,22 @@
 
 [中文文档 (README_CN.md)](./README_CN.md)
 
-**Eliminate recurring ~60s `stream reading error: unexpected EOF` / SSE idle disconnects on long-running AI agent tasks (Antigravity, Codex, Claude Code, Cursor) — without changing your proxy subscription.**
-
-One repository, three zero-friction ways to use:
-1. **One-line auto-fix script** (`install.sh` / `install.ps1`) — installs CLI + Agent Skill + patches Clash Verge Rev automatically.
-2. **One-line Agent Skill** (`npx skills add yzw15/sse-keepalive-fix`) — works with Antigravity, Claude Code, Codex, and Cursor.
-3. **Zero-dependency Python 3 CLI** (`uvx` / `pipx` / `python3`) — pure stdlib, zero external packages.
+**One-command, zero-dependency CLI to eliminate recurring ~60s `stream reading error: unexpected EOF` / SSE idle disconnects on long-running AI agent tasks (Antigravity, Codex, Claude Code, Cursor) — without changing your proxy subscription.**
 
 ---
 
 ## Quick Start (One-Line Install & Fix)
 
-### macOS / Linux (Recommended)
+Requires only **Python 3.9+** (pure standard library — zero third-party packages).
+
+### macOS / Linux
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.sh | bash
 ```
 
-> Preview first without writing Clash Verge files: `... | bash -s -- --dry-run`  
-> Install Skill + CLI only (do not touch Clash Verge yet): `... | bash -s -- --skill-only`
+> Preview first without touching Clash Verge files: `... | bash -s -- --dry-run`  
+> Install CLI only without running yet: `... | bash -s -- --no-run`
 
 ### Windows (PowerShell)
 
@@ -28,15 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/instal
 irm https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.ps1 | iex
 ```
 
-### Install as an AI Agent Skill Only
-
-```bash
-npx skills add yzw15/sse-keepalive-fix
-```
-
-*(Compatible with Antigravity `~/.gemini/config/skills`, Claude Code `~/.claude/skills`, Codex `~/.codex/skills`, and Cursor `~/.cursor/skills`. Once installed, just ask your agent: "Fix my 60s SSE streaming unexpected EOF timeout".)*
-
-### Run Directly via `uvx` (No Clone Needed)
+### Run Directly via `uvx` (No Install Needed)
 
 ```bash
 uvx --from git+https://github.com/yzw15/sse-keepalive-fix sse-keepalive-fix auto
@@ -46,7 +35,7 @@ uvx --from git+https://github.com/yzw15/sse-keepalive-fix sse-keepalive-fix auto
 
 ## Final 3 Clicks in Clash Verge Rev UI
 
-After running the one-line installer (which backs up your existing `Script.js` & `Merge.yaml` and validates syntax with `verge-mihomo -t`):
+The command automatically backs up your existing `Script.js` & `Merge.yaml`, registers a fresh personal free Cloudflare WARP keypair, and validates the generated config with `verge-mihomo -t`. Finish with 3 clicks in Clash Verge Rev:
 
 1. **Profiles** -> **Global Extend Script** -> click **Save** (compiles `Script.js` into live config).
 2. **Proxies** -> switch mode to **Rule** -> confirm:
@@ -54,7 +43,7 @@ After running the one-line installer (which backs up your existing `Script.js` &
    - **`AI-长连接保活`** = **`WARP-SSE保活`**.
 3. **Settings** -> **TUN Mode** (gear icon) -> set **Stack** to **`System`** -> **Save**.
 
-Then verify end-to-end 135s silent survival:
+Verify end-to-end 135s silent survival:
 
 ```bash
 sse-keepalive-fix check-region

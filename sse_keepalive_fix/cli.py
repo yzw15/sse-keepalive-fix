@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Zero-dependency CLI to diagnose and fix 60s proxy idle EOF timeouts on AI SSE streams.
 
 Works with Clash Verge Rev / Mihomo (Meta) on macOS, Linux, and Windows.

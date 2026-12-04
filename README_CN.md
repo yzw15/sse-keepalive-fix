@@ -1,40 +1,29 @@
-# sse-keepalive-fix（AI 长任务 SSE 60 秒断流超时一键修复工具 & Agent Skill）
+# sse-keepalive-fix（AI 长任务 SSE 60 秒断流超时一键修复工具）
 
 [English Documentation (README.md)](./README.md)
 
-**不换梯子、零额外费用、零 MITM，彻底解决 Antigravity / Codex / Claude Code / Cursor 跑长任务时遇到的 `stream reading error: unexpected EOF`（约 60 秒静默断流超时）问题。**
-
-一个仓库支持 **3 种零门槛一键用法**：
-1. **一条命令全自动修复**（`install.sh` / `install.ps1`）：自动装好命令行工具 + 自动装入本机 AI Skill 目录 + 自动备份并配置 Clash Verge Rev；
-2. **一条命令装成 AI Skill**（`npx skills add yzw15/sse-keepalive-fix`）：兼容 Antigravity / Codex / Claude Code / Cursor；
-3. **零依赖 Python 3 CLI**（`uvx` / `pipx` / `python3`）：纯标准库实现，不依赖任何第三方包。
+**一条命令、零第三方依赖、不换梯子、零 MITM，彻底解决 Antigravity / Codex / Claude Code / Cursor 跑长任务时遇到的 `stream reading error: unexpected EOF`（约 60 秒静默断流超时）问题。**
 
 ---
 
-## 一、 一键安装与使用（复制一条命令即可）
+## 一、 一键安装并修复
 
-### macOS / Linux 一键安装并修复（最推荐）
+只需 **Python 3.9+**（纯标准库实现，不安装任何第三方包）。
+
+### macOS / Linux
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.sh | bash
 ```
 
 > 先预览不改配置：`... | bash -s -- --dry-run`  
-> 只安装 Skill + CLI、暂不改 Clash Verge：`... | bash -s -- --skill-only`
+> 仅安装命令行工具暂不修改配置：`... | bash -s -- --no-run`
 
-### Windows 一键安装并修复（PowerShell）
+### Windows（PowerShell）
 
 ```powershell
 irm https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.ps1 | iex
 ```
-
-### 仅安装为 AI Agent Skill
-
-```bash
-npx skills add yzw15/sse-keepalive-fix
-```
-
-*（兼容 Antigravity `~/.gemini/config/skills`、Claude Code `~/.claude/skills`、Codex `~/.codex/skills`、Cursor `~/.cursor/skills`。装好后在对话中直接说：「帮我修复长任务 60 秒 SSE 断流超时问题」即可。）*
 
 ### 通过 `uvx` 免安装直接运行
 
@@ -46,9 +35,9 @@ uvx --from git+https://github.com/yzw15/sse-keepalive-fix sse-keepalive-fix auto
 
 ## 二、 Clash Verge Rev 界面最后 3 下点击（约 10 秒）
 
-脚本会自动带时间戳备份你原本的 `Script.js` 和 `Merge.yaml`，并用 `verge-mihomo -t` 校验语法无误。运行完后打开 Clash Verge Rev 点 3 下即可激活：
+脚本会自动带时间戳备份你原本的 `Script.js` 和 `Merge.yaml`、为你本地注册免费 Cloudflare WARP 凭证，并用 `verge-mihomo -t` 校验语法无误。运行完后在 Clash Verge Rev 点 3 下即可激活：
 
-1. 左侧 **「订阅」** -> **「全局扩展脚本」** -> 点击 **「保存」**（触发编译生成配置）。
+1. 左侧 **「订阅」** -> **「全局扩展脚本」** -> 点击 **「保存」**（触发编译生效）。
 2. 左侧 **「代理」** -> 顶部切到 **「规则 (Rule)」** 模式，并确认：
    - **`WARP-中转前置`**：选择 **美国** 或 **日本** 节点（避开新加坡/德国/香港，见下方避坑表）；
    - **`AI-长连接保活`**：选择 **`WARP-SSE保活`**。

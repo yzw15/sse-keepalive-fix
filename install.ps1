@@ -1,7 +1,6 @@
 # One-line installer for Windows PowerShell:
 #   irm https://raw.githubusercontent.com/yzw15/sse-keepalive-fix/main/install.ps1 | iex
 param(
-    [switch]$SkillOnly,
     [switch]$NoRun,
     [switch]$DryRun
 )
@@ -19,38 +18,10 @@ if (-not $Python) {
 }
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-Write-Host "==> Downloading sse-keepalive-fix to $ScriptPath"
-Invoke-WebRequest -UseBasicParsing "$RepoRaw/skills/sse-keepalive-fix/scripts/sse_keepalive.py" -OutFile $ScriptPath
+Write-Host "==> Installing sse-keepalive-fix to $ScriptPath"
+Invoke-WebRequest -UseBasicParsing "$RepoRaw/sse_keepalive_fix/cli.py" -OutFile $ScriptPath
 
-function Install-SkillTo([string]$BaseDir) {
-    $SkillDir = Join-Path $BaseDir "skills\sse-keepalive-fix"
-    New-Item -ItemType Directory -Force -Path (Join-Path $SkillDir "scripts") | Out-Null
-    New-Item -ItemType Directory -Force -Path (Join-Path $SkillDir "references") | Out-Null
-    Invoke-WebRequest -UseBasicParsing "$RepoRaw/skills/sse-keepalive-fix/SKILL.md" -OutFile (Join-Path $SkillDir "SKILL.md")
-    Copy-Item $ScriptPath (Join-Path $SkillDir "scripts\sse_keepalive.py") -Force
-    Invoke-WebRequest -UseBasicParsing "$RepoRaw/skills/sse-keepalive-fix/references/root-cause.md" -OutFile (Join-Path $SkillDir "references\root-cause.md")
-    Invoke-WebRequest -UseBasicParsing "$RepoRaw/skills/sse-keepalive-fix/references/clash-verge-templates.md" -OutFile (Join-Path $SkillDir "references\clash-verge-templates.md")
-    Write-Host "    Installed Agent Skill -> $SkillDir"
-}
-
-Write-Host "==> Detecting AI Agent skill directories..."
-$Found = $false
-foreach ($Dir in @(
-    (Join-Path $HOME ".gemini\config"),
-    (Join-Path $HOME ".codex"),
-    (Join-Path $HOME ".claude"),
-    (Join-Path $HOME ".cursor")
-)) {
-    if (Test-Path $Dir) {
-        Install-SkillTo $Dir
-        $Found = $true
-    }
-}
-if (-not $Found) {
-    Install-SkillTo (Join-Path $HOME ".gemini\config")
-}
-
-if ($SkillOnly -or $NoRun) {
+if ($NoRun) {
     Write-Host "`nDone! Run: python `"$ScriptPath`" auto"
     exit 0
 }
