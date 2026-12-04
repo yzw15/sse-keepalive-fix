@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sse-keepalive-fix"
+version = "1.0.0"
+description = "Diagnose and fix 60s upstream proxy idle EOF timeouts on long-running AI SSE streams (Antigravity, Codex, Claude Code, Cursor) using Clash Verge Rev + free Cloudflare WARP WireGuard chaining."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["sse", "eof", "timeout", "clash-verge", "mihomo", "wireguard", "warp", "antigravity", "ai-agent"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Proxy Servers",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Homepage = "https://github.com/yzw15/sse-keepalive-fix"
+Repository = "https://github.com/yzw15/sse-keepalive-fix"
+Issues = "https://github.com/yzw15/sse-keepalive-fix/issues"
+
+[project.scripts]
+sse-keepalive-fix = "sse_keepalive_fix.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sse_keepalive_fix*"]
